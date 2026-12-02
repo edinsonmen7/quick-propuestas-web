@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuestas web Quick 2027</title>
+<meta name="description" content="Dos propuestas de rediseño de quick.com.co para Colombia, México y Chile: A (estilo Microsoft y Anthropic) y B (estilo Apple y NVIDIA).">
+<style>
+:root{--bg:#FAF9F5;--ink:#1a1a1a;--mut:#5f5e5a;--ac:#FDD402;--line:#e4e2da}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff}
+h1{font-size:1rem;margin:0;font-weight:700;letter-spacing:-.01em}
+.seg{display:flex;gap:6px}
+.seg button,.dev button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true],.dev button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);font-weight:700}
+.dev{display:flex;gap:6px;margin-left:auto}
+a.open{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:var(--ink);font-size:.9rem;text-decoration:underline}
+main{flex:1;min-height:0;display:flex;justify-content:center;background:#ecebe5;padding:0}
+.frame{width:100%;height:100%;border:0;background:#fff;transition:width .25s ease}
+main.m{padding:12px 0}
+main.m .frame{width:390px;max-width:100%;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+@media (max-width:640px){.dev{display:none}h1{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Propuestas web Quick 2027</h1>
+  <div class="seg" role="group" aria-label="Elegir propuesta">
+    <button id="bA" type="button" aria-pressed="true">A · Microsoft y Anthropic</button>
+    <button id="bB" type="button" aria-pressed="false">B · Apple y NVIDIA</button>
+  </div>
+  <div class="dev" role="group" aria-label="Elegir vista">
+    <button id="vD" type="button" aria-pressed="true">Escritorio</button>
+    <button id="vM" type="button" aria-pressed="false">Móvil</button>
+  </div>
+  <a class="open" id="open" href="plan-branding-2027/propuesta-a/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
+</header>
+<main id="main"><iframe class="frame" id="f" title="Propuesta web" src="plan-branding-2027/propuesta-a/" allow="autoplay"></iframe></main>
+<script>
+(function(){
+  var P={a:"plan-branding-2027/propuesta-a/",b:"plan-branding-2027/propuesta-b/"};
+  var f=document.getElementById("f"),m=document.getElementById("main"),o=document.getElementById("open");
+  var bA=document.getElementById("bA"),bB=document.getElementById("bB"),vD=document.getElementById("vD"),vM=document.getElementById("vM");
+  var cur="a";
+  function show(k,keep){cur=k;bA.setAttribute("aria-pressed",String(k==="a"));bB.setAttribute("aria-pressed",String(k==="b"));
+    if(!keep||f.getAttribute("src")!==P[k])f.setAttribute("src",P[k]);o.setAttribute("href",P[k]);
+    try{history.replaceState(null,"","#"+k)}catch(e){}}
+  function view(mob){m.className=mob?"m":"";vD.setAttribute("aria-pressed",String(!mob));vM.setAttribute("aria-pressed",String(mob))}
+  bA.onclick=function(){show("a")};bB.onclick=function(){show("b")};
+  vD.onclick=function(){view(false)};vM.onclick=function(){view(true)};
+  var h=(location.hash||"").replace("#","").toLowerCase();
+  if(h==="b")show("b");else show("a",true);
+})();
+</script>
+</body>
+</html>
